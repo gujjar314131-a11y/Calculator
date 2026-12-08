@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 280px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f7f8fc;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(59, 92, 153, 0.24), transparent 55%),
+        #10131b;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    width: min(100%, 360px);
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    background: #1b1f2a;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.display {
+    min-height: 138px;
+    padding: 14px 8px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.display__label {
+    align-self: flex-start;
+    color: #9299aa;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.display__value {
+    max-width: 100%;
+    overflow: hidden;
+    color: #fff;
+    font-size: clamp(2.75rem, 14vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.key {
+    min-height: 62px;
+    border: 0;
+    border-radius: 19px;
+    background: #292e3b;
+    color: #f7f8fc;
+    font: inherit;
+    font-size: 1.35rem;
+    cursor: default;
+    user-select: none;
+}
+
+.key--utility {
+    background: #3a4050;
+    color: #d7dbe5;
+    font-size: 1.1rem;
+}
+
+.key--operator {
+    background: #313a50;
+    color: #91b4ff;
+    font-size: 1.6rem;
+}
+
+.key--zero {
+    grid-column: span 2;
+    text-align: left;
+    padding-left: 25px;
+}
+
+.key--equals {
+    background: #4a7df0;
+    color: #fff;
+    font-size: 1.6rem;
+}
+
+@media (max-width: 360px) {
+    .page {
+        padding: 14px;
+    }
+
+    .calculator {
+        padding: 16px;
+        border-radius: 24px;
+    }
+
+    .keypad {
+        gap: 9px;
+    }
+
+    .key {
+        min-height: 56px;
+        border-radius: 16px;
+    }
+}
